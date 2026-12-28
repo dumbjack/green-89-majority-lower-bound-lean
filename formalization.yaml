@@ -1,0 +1,82 @@
+version: v0.4
+project:
+  name: Ben Green Open Problem 89 (Majority Lower Bound)
+  description: Lean 4 formalization of the linear lower bound c/eps on the codimension
+    of eps-codim-one-stable linear subspaces for the strict majority set in odd-dimensional
+    binary cubes (Ben Green's Open Problem 89, Iyer-Whitmeyer 2023), generated and
+    refined by Gemini Neon.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  msc2020:
+  - 05D99
+  - 11B30
+sources:
+- title: Searching for Regularity in Bounded Functions
+  authors:
+  - Siddharth Iyer
+  - Michael Whitmeyer
+  location: https://arxiv.org/abs/2207.13312
+  type: paper
+  relationship: formalizes
+  note: Lemma 4.11 establishes the linear lower bound c/eps on the codimension of eps-stable
+    subspaces for the majority function on binary cubes.
+- title: 100 Open Problems (Problem 89)
+  authors:
+  - Ben Green
+  location: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.89
+  type: other
+  relationship: formalizes
+  note: Ben Green's Open Problem 89 on codimension-one-stable subspaces in binary cubes.
+- title: google-deepmind/formal-conjectures (FormalConjectures/GreensOpenProblems/89.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/017f9f77ee753c7a00de0171c9f73a19832b4e89/FormalConjectures/GreensOpenProblems/89.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Green89.green_89.variants.majority_lower_bound.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/017f9f77ee753c7a00de0171c9f73a19832b4e89/FormalConjectures/GreensOpenProblems/89.lean
+  relationship: adapts
+  note: Adapted Green89.green_89.variants.majority_lower_bound from upstream commit
+    017f9f77ee753c7a00de0171c9f73a19832b4e89.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Green89.green_89.variants.majority_lower_bound
+    from google-deepmind/formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao (@dumbjack) directed the project, established the research selection
+    criteria and maintains the repository. Gemini Neon generated and refined the Lean
+    formalization. The proof was mechanically checked using Lean 4 and Mathlib. No
+    independent human review of the mathematical proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Green89
+  statements:
+  - name: green_89.variants.majority_lower_bound
+    status: exact
+    note: Exact match verified against FormalConjectures/GreensOpenProblems/89.lean
+      at commit 017f9f77ee753c7a00de0171c9f73a19832b4e89.

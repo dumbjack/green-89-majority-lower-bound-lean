@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Green89.green_89.variants.majority_lower_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false,
+  "definition_names": [
+    "\ud835\udd3d",
+    "\ud835\udd3d\u2082",
+    "Green89.subspaceDensity",
+    "Green89.IsCodimOneStable"
+  ]
+}
